@@ -1,0 +1,72 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2563eb" />
+    <link rel="manifest" href="/manifest.json" />
+    <link rel="stylesheet" href="./style.css" />
+    <title>Mercado SaaS | Gestão de Supermercados</title>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div>
+          <div class="brand">Mercado SaaS</div>
+          <div class="tagline">Gestão de mercados com NestJS, MySQL, PWA e multi-tenant.</div>
+        </div>
+        <div class="actions-header">
+          <a class="button" href="/login.html">Login</a>
+          <a class="button button-secondary" href="/dashboard.html">Painel</a>
+        </div>
+      </header>
+
+      <section class="hero">
+        <div>
+          <h1>Seu SaaS de gestão de mercado pronto para evoluir.</h1>
+          <p>Construa o aplicativo completo para mercados e supermercados com controle de tenants, catálogo, PDV offline, clientes, fidelidade, compras e financeiro.</p>
+          <div class="hero-actions">
+            <a class="button" href="/login.html">Acessar Sistema</a>
+            <a class="button button-secondary" href="/dashboard.html">Ver Painel</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="features">
+        <article class="card">
+          <h3>Multi-tenancy</h3>
+          <p>Isolamento de dados por mercado. Suporte a cadastro de tenant, planos, limites e cobrança por assinatura.</p>
+        </article>
+        <article class="card">
+          <h3>Catálogo e estoque</h3>
+          <p>Cadastro de produtos com código de barras, controle de lote, validade, preço promocional e locais de estoque.</p>
+        </article>
+        <article class="card">
+          <h3>PDV Offline</h3>
+          <p>PWA instalável com vendas offline, sincronização automática e suporte a dinheiro, cartão, Pix e fiado.</p>
+        </article>
+        <article class="card">
+          <h3>Clientes e fidelidade</h3>
+          <p>Cadastro de clientes com CPF, pontos, cashback e controle de limite de crédito.</p>
+        </article>
+        <article class="card">
+          <h3>Compras e fornecedores</h3>
+          <p>Importação de NF-e XML, atualização de estoque e sugestões de compra por estoque mínimo.</p>
+        </article>
+        <article class="card">
+          <h3>Relatórios</h3>
+          <p>Visão de vendas por hora, produtos mais vendidos, fluxo de caixa e lucratividade.</p>
+        </article>
+      </section>
+
+      <footer>
+        <p>Base inicial do SaaS de mercado criada para desenvolvimento com NestJS e PWA.</p>
+      </footer>
+    </div>
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('/sw.js').catch((err) => console.warn('Service Worker falhou:', err));
+      }
+    </script>
+  </body>
+</html>
