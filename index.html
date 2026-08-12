@@ -1,63 +1,565 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="manifest" href="/manifest.json">
-  <link rel="stylesheet" href="/styles.css">
-  <title>Mercado SaaS</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#111827">
+
+    <title>Mercado SaaS</title>
+
+    <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-  <header class="topbar">
-    <div class="brand">Mercado<span>SaaS</span></div>
-    <nav>
-      <button id="btnProducts">Produtos</button>
-      <button id="btnOrders">Meus pedidos</button>
-      <button id="btnLogin">Entrar</button>
-      <button id="btnCart" class="cart-btn">Carrinho <b id="cartCount">0</b></button>
-    </nav>
-  </header>
 
-  <main class="container">
-    <section class="hero">
-      <div>
-        <small>SEU MERCADO ONLINE</small>
-        <h1>Compre tudo para sua casa<br>sem sair de casa.</h1>
-        <p>Produtos, carrinho, entrega local e finalização de pedido em um único PWA.</p>
-        <button class="primary" id="heroShop">Comprar agora</button>
-      </div>
-    </section>
+<!-- =========================
+     HEADER
+========================= -->
 
-    <section>
-      <div class="section-title">
-        <div>
-          <small>CATÁLOGO</small>
-          <h2>Produtos</h2>
+<header class="header">
+
+    <div class="container header-content">
+
+        <div class="logo" onclick="showPage('home')">
+            <span>Mercado</span>
+            <strong>SaaS</strong>
         </div>
-        <input id="search" placeholder="Buscar produto...">
-      </div>
-      <div id="products" class="grid"></div>
-    </section>
 
-    <section id="ordersSection" class="hidden">
-      <div class="section-title">
-        <div><small>ACOMPANHAMENTO</small><h2>Meus pedidos</h2></div>
-      </div>
-      <div id="orders"></div>
-    </section>
-  </main>
+        <button
+            class="mobile-menu-button"
+            onclick="toggleMobileMenu()"
+            aria-label="Abrir menu"
+        >
+            ☰
+        </button>
 
-  <div id="modal" class="modal hidden">
-    <div class="modal-card">
-      <button class="close" id="closeModal">×</button>
-      <div id="modalContent"></div>
+        <nav class="desktop-menu">
+
+            <button onclick="showPage('home')">
+                Início
+            </button>
+
+            <button onclick="showPage('products')">
+                Produtos
+            </button>
+
+            <button onclick="showPage('orders')">
+                Meus pedidos
+            </button>
+
+        </nav>
+
+        <div class="header-actions">
+
+            <button
+                class="icon-button"
+                onclick="openSearch()"
+                title="Pesquisar"
+            >
+                🔎
+            </button>
+
+            <button
+                class="cart-button"
+                onclick="openCart()"
+            >
+                🛒
+                <span id="cart-count">0</span>
+            </button>
+
+            <button
+                class="login-button"
+                id="login-header-button"
+                onclick="openLogin()"
+            >
+                Entrar
+            </button>
+
+        </div>
+
+        <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+            <button
+                class="mobile-menu-close"
+                onclick="toggleMobileMenu()"
+                aria-label="Fechar menu"
+            >
+                ×
+            </button>
+
+            <button onclick="showPage('home'); toggleMobileMenu()">
+                Início
+            </button>
+            <button onclick="showPage('products'); toggleMobileMenu()">
+                Produtos
+            </button>
+            <button onclick="showPage('orders'); toggleMobileMenu()">
+                Meus pedidos
+            </button>
+        </div>
+
     </div>
-  </div>
 
-  <script type="module" src="/dist/app.js"></script>
-  <script>
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js');
-  </script>
+</header>
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main>
+
+<!-- HOME -->
+
+<section id="page-home" class="page active">
+
+    <div class="container">
+
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <span class="hero-label">
+                    MERCADO ONLINE
+                </span>
+
+                <h1>
+                    Tudo o que você precisa,
+                    <span>na porta da sua casa.</span>
+                </h1>
+
+                <p>
+                    Faça suas compras de forma rápida,
+                    simples e segura.
+                </p>
+
+                <button
+                    class="primary-button"
+                    onclick="showPage('products')"
+                >
+                    Comprar agora
+                </button>
+
+            </div>
+
+            <div class="hero-visual">
+                🛒
+            </div>
+
+        </section>
+
+
+        <!-- CATEGORIAS -->
+
+        <section class="section">
+
+            <div class="section-header">
+
+                <div>
+                    <span class="section-label">
+                        ENCONTRE
+                    </span>
+
+                    <h2>
+                        Categorias
+                    </h2>
+                </div>
+
+            </div>
+
+
+            <div class="categories">
+
+                <button
+                    class="category-card"
+                    onclick="filterCategory('Alimentos')"
+                >
+                    <span>🥫</span>
+                    <strong>Alimentos</strong>
+                </button>
+
+                <button
+                    class="category-card"
+                    onclick="filterCategory('Bebidas')"
+                >
+                    <span>🥤</span>
+                    <strong>Bebidas</strong>
+                </button>
+
+                <button
+                    class="category-card"
+                    onclick="filterCategory('Limpeza')"
+                >
+                    <span>🧹</span>
+                    <strong>Limpeza</strong>
+                </button>
+
+                <button
+                    class="category-card"
+                    onclick="filterCategory('Higiene')"
+                >
+                    <span>🧴</span>
+                    <strong>Higiene</strong>
+                </button>
+
+                <button
+                    class="category-card"
+                    onclick="filterCategory('Frios')"
+                >
+                    <span>🧀</span>
+                    <strong>Frios</strong>
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- PRODUTOS -->
+
+        <section class="section">
+
+            <div class="section-header">
+
+                <div>
+
+                    <span class="section-label">
+                        OFERTAS
+                    </span>
+
+                    <h2>
+                        Produtos em destaque
+                    </h2>
+
+                </div>
+
+                <button
+                    class="link-button"
+                    onclick="showPage('products')"
+                >
+                    Ver todos →
+                </button>
+
+            </div>
+
+            <div
+                id="featured-products"
+                class="products-grid"
+            ></div>
+
+        </section>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PRODUTOS
+========================= -->
+
+<section id="page-products" class="page">
+
+    <div class="container">
+
+        <div class="page-header">
+
+            <div>
+
+                <span class="section-label">
+                    CATÁLOGO
+                </span>
+
+                <h1>
+                    Produtos
+                </h1>
+
+            </div>
+
+            <button
+                class="secondary-button"
+                onclick="showPage('home')"
+            >
+                ← Voltar
+            </button>
+
+        </div>
+
+
+        <div class="filters">
+
+            <input
+                type="text"
+                id="product-search"
+                placeholder="Pesquisar produto..."
+                oninput="searchProducts()"
+            >
+
+            <select
+                id="category-filter"
+                onchange="applyFilters()"
+            >
+
+                <option value="Todos">
+                    Todas as categorias
+                </option>
+
+                <option value="Alimentos">
+                    Alimentos
+                </option>
+
+                <option value="Bebidas">
+                    Bebidas
+                </option>
+
+                <option value="Limpeza">
+                    Limpeza
+                </option>
+
+                <option value="Higiene">
+                    Higiene
+                </option>
+
+                <option value="Frios">
+                    Frios
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <div
+            id="products-grid"
+            class="products-grid"
+        ></div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     PEDIDOS
+========================= -->
+
+<section id="page-orders" class="page">
+
+    <div class="container">
+
+        <div class="page-header">
+
+            <div>
+
+                <span class="section-label">
+                    HISTÓRICO
+                </span>
+
+                <h1>
+                    Meus pedidos
+                </h1>
+
+            </div>
+
+        </div>
+
+        <div id="orders-container"></div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================
+     ADMIN
+========================= -->
+
+<section id="page-admin" class="page">
+
+    <div class="container">
+
+        <div class="page-header">
+
+            <div>
+
+                <span class="section-label">
+                    ADMINISTRAÇÃO
+                </span>
+
+                <h1>
+                    Painel do gerente
+                </h1>
+
+            </div>
+
+            <button
+                class="secondary-button"
+                onclick="logout()"
+            >
+                Sair
+            </button>
+
+        </div>
+
+
+        <div class="dashboard-grid">
+
+            <div class="dashboard-card">
+
+                <span>
+                    Produtos
+                </span>
+
+                <strong id="admin-products">
+                    0
+                </strong>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <span>
+                    Pedidos
+                </span>
+
+                <strong id="admin-orders">
+                    0
+                </strong>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <span>
+                    Clientes
+                </span>
+
+                <strong id="admin-customers">
+                    0
+                </strong>
+
+            </div>
+
+            <div class="dashboard-card">
+
+                <span>
+                    Faturamento
+                </span>
+
+                <strong id="admin-revenue">
+                    R$ 0,00
+                </strong>
+
+            </div>
+
+        </div>
+
+
+        <section class="admin-section">
+
+            <div class="section-header">
+
+                <h2>
+                    Pedidos recentes
+                </h2>
+
+            </div>
+
+            <div id="admin-orders-list"></div>
+
+        </section>
+
+    </div>
+
+</section>
+
+</main>
+
+
+<!-- =========================
+     CART DRAWER
+========================= -->
+
+<div
+    id="cart-overlay"
+    class="overlay"
+    onclick="closeCart()"
+></div>
+
+<aside id="cart-drawer" class="cart-drawer">
+
+    <div class="cart-header">
+
+        <h2>
+            Seu carrinho
+        </h2>
+
+        <button onclick="closeCart()">
+            ×
+        </button>
+
+    </div>
+
+    <div
+        id="cart-items"
+        class="cart-items"
+    ></div>
+
+    <div class="cart-footer">
+
+        <div class="cart-total">
+
+            <span>
+                Total
+            </span>
+
+            <strong id="cart-total">
+                R$ 0,00
+            </strong>
+
+        </div>
+
+        <button
+            class="primary-button full"
+            onclick="openCheckout()"
+        >
+            Finalizar compra
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- =========================
+     MODAL
+========================= -->
+
+<div
+    id="modal"
+    class="modal"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+>
+
+    <div
+        class="modal-box"
+        id="modal-content"
+    ></div>
+
+</div>
+
+
+<!-- TOAST -->
+
+<div
+    id="toast"
+    class="toast"
+></div>
+
+
+<script src="script.js"></script>
+
 </body>
 </html>
