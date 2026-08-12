@@ -1,41 +1,34 @@
-import { Entity, Column, ManyToOne, JoinColumn } from 'typeorm';
-import { TenantBaseEntity } from '../common/entities/tenant-base.entity';
+import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn, UpdateDateColumn } from 'typeorm';
 
 @Entity('products')
-export class Product extends TenantBaseEntity {
-  @Column()
-  name: string;
+export class Product {
+  @PrimaryGeneratedColumn()
+  id!: number;
+
+  @Column({ length: 150 })
+  name!: string;
+
+  @Column({ type: 'text', nullable: true })
+  description!: string | null;
+
+  @Column({ type: 'decimal', precision: 10, scale: 2 })
+  price!: number;
+
+  @Column({ type: 'int', default: 0 })
+  stock!: number;
+
+  @Column({ length: 80, default: 'Geral' })
+  category!: string;
 
   @Column({ nullable: true })
-  description: string;
+  imageUrl!: string | null;
 
-  @Column({ unique: true })
-  barcode: string;
+  @Column({ default: true })
+  active!: boolean;
 
-  @Column({ nullable: true })
-  sku: string;
+  @CreateDateColumn()
+  createdAt!: Date;
 
-  @Column('decimal', { precision: 12, scale: 2, default: 0 })
-  costPrice: number;
-
-  @Column('decimal', { precision: 12, scale: 2, default: 0 })
-  salePrice: number;
-
-  @Column('decimal', { precision: 12, scale: 2, nullable: true })
-  promotionalPrice: number;
-
-  @Column('decimal', { precision: 5, scale: 2, default: 0 })
-  margin: number;
-
-  @Column('int', { default: 0 })
-  stock: number;
-
-  @Column('int', { default: 0 })
-  stockMinimum: number;
-
-  @Column({ nullable: true })
-  expiryDate: string;
-
-  @Column({ nullable: true })
-  location: string;
+  @UpdateDateColumn()
+  updatedAt!: Date;
 }

@@ -1,24 +1,47 @@
-import { Controller, Get, Post, Body, Param, Req, UseGuards } from '@nestjs/common';
-import { AuthGuard } from '@nestjs/passport';
-import { Roles } from '../common/decorators/roles.decorator';
-import { RolesGuard } from '../common/guards/roles.guard';
+import { Body, Controller, Delete, Get, Param, Patch, Post, UseGuards } from '@nestjs/common';
+import { IsInt, IsNumber, IsOptional, IsString, Min } from 'class-validator';
 import { ProductsService } from './products.service';
+import { JwtAuthGuard } from '../auth/jwt-auth.guard';
+import { RolesGuard } from '../common/roles.guard';
+import { Roles } from '../common/roles.decorator';
+import { Role } from '../users/user.entity';
 
-@Controller('api/products')
-@UseGuards(AuthGuard('jwt'), RolesGuard)
+class ProductDto {
+  @IsString() name!: string;
+  @IsOptional() @IsString() description?: string;
+  @IsNumber() @Min(0) price!: number;
+  @IsInt() @Min(0) stock!: number;
+  @IsString() category!: string;
+  @IsOptional() @IsString() imageUrl?: string;
+}
+
+@Controller('products')
 export class ProductsController {
-  constructor(private readonly productsService: ProductsService) {}
+  constructor(private readonly service: ProductsService) {}
 
-  @Post()
-  @Roles('Administrador', 'Gerente', 'Estoquista')
-  create(@Body() payload: Partial<any>, @Req() req: any) {
-    const tenantId = req.tenantId || payload.tenantId;
-    return this.productsService.create({ ...payload, tenantId });
+  @Get()
+  findAll() {
+    return this.service.findAll();
   }
 
-  @Get('tenant/:tenantId')
-  @Roles('Administrador', 'Gerente', 'Estoquista')
-  listByTenant(@Param('tenantId') tenantId: string) {
-    return this.productsService.listByTenant(tenantId);
+  @Post()
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.MANAGER)
+  create(@Body() dto: ProductDto) {
+    return this.service.create(dto);
+  }
+
+  @Patch(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.MANAGER)
+  update(@Param('id') id: string, @Body() dto: Partial<ProductDto>) {
+    return this.service.update(Number(id), dto);
+  }
+
+  @Delete(':id')
+  @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.MANAGER)
+  remove(@Param('id') id: string) {
+    return this.service.remove(Number(id));
   }
 }

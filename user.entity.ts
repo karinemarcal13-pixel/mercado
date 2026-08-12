@@ -1,17 +1,31 @@
-import { Entity, Column } from 'typeorm';
-import { TenantBaseEntity } from '../common/entities/tenant-base.entity';
+import { Column, CreateDateColumn, Entity, PrimaryGeneratedColumn } from 'typeorm';
+
+export enum Role {
+  CLIENT = 'CLIENT',
+  EMPLOYEE = 'EMPLOYEE',
+  MANAGER = 'MANAGER',
+}
 
 @Entity('users')
-export class User extends TenantBaseEntity {
-  @Column({ unique: true })
-  username: string;
+export class User {
+  @PrimaryGeneratedColumn()
+  id!: number;
+
+  @Column({ length: 120 })
+  name!: string;
+
+  @Column({ unique: true, length: 180 })
+  email!: string;
 
   @Column()
-  password: string;
+  passwordHash!: string;
 
-  @Column({ nullable: true })
-  name: string;
+  @Column({ type: 'enum', enum: Role, default: Role.CLIENT })
+  role!: Role;
 
-  @Column('simple-array')
-  roles: string[];
+  @Column({ default: true })
+  active!: boolean;
+
+  @CreateDateColumn()
+  createdAt!: Date;
 }

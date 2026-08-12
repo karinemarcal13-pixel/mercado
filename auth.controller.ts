@@ -1,21 +1,37 @@
-import { Controller, Post, Body, UnauthorizedException } from '@nestjs/common';
+import { Body, Controller, Post } from '@nestjs/common';
+import { IsEmail, IsString, MinLength } from 'class-validator';
 import { AuthService } from './auth.service';
 
-class LoginDto {
-  username: string;
-  password: string;
+class RegisterDto {
+  @IsString() @MinLength(2)
+  name!: string;
+
+  @IsEmail()
+  email!: string;
+
+  @IsString() @MinLength(6)
+  password!: string;
 }
 
-@Controller('api/auth')
+class LoginDto {
+  @IsEmail()
+  email!: string;
+
+  @IsString() @MinLength(6)
+  password!: string;
+}
+
+@Controller('auth')
 export class AuthController {
-  constructor(private readonly authService: AuthService) {}
+  constructor(private readonly auth: AuthService) {}
+
+  @Post('register')
+  register(@Body() dto: RegisterDto) {
+    return this.auth.register(dto);
+  }
 
   @Post('login')
-  async login(@Body() loginDto: LoginDto) {
-    const user = await this.authService.validateUser(loginDto.username, loginDto.password);
-    if (!user) {
-      throw new UnauthorizedException('Usuário ou senha inválidos');
-    }
-    return this.authService.login(user);
+  login(@Body() dto: LoginDto) {
+    return this.auth.login(dto.email, dto.password);
   }
 }
