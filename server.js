@@ -241,10 +241,14 @@ app.post(
     );
 
     const savedOrder = savedOrderRows[0];
-    res.json({
-      ...savedOrder,
-      date: savedOrder.date instanceof Date ? savedOrder.date.toLocaleString("pt-BR") : savedOrder.date,
-    });
+    const [itemsRows] = await connection.query(
+      "SELECT product_id AS productId, name, quantity, price FROM order_items WHERE order_id = ?",
+      [orderId]
+    );
+
+    savedOrder.items = itemsRows;
+    savedOrder.date = savedOrder.date instanceof Date ? savedOrder.date.toLocaleString("pt-BR") : savedOrder.date;
+    res.status(201).json(savedOrder);
   } catch (error) {
     await connection.rollback();
     console.error(error);

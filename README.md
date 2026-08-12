@@ -186,6 +186,16 @@ curl -X POST http://localhost:3000/api/orders \
 	-d '{"customer":"Teste","customerEmail":"teste@t.com","items":[{"id":1,"name":"Arroz 5kg","quantity":1,"price":24.9}],"subtotal":24.9,"delivery":8.9,"total":33.8,"address":"Rua","neighborhood":"Bairro","city":"Cidade","payment":"PIX","notes":"","status":"Pedido recebido","date":"2026-08-12 12:00:00"}'
 ```
 
+## Credenciais demo (offline/local)
+
+O frontend tem contas demo que são semeadas no `localStorage` para testes rápidos (sem backend):
+
+- Cliente: `cliente@mercado.com` / `cliente123` (role: `customer`)
+- Funcionário: `funcionario@mercado.com` / `funcionario123` (role: `employee`)
+- Gerente: `gerente@mercado.com` / `gerente123` (role: `manager`)
+
+Abra o modal de login e use os botões "Entrar como ..." para entrar rapidamente.
+
 ## Melhoria sugeridas / próximos passos
 
 - Implementar autenticação real (JWT + senhas hasheadas).
